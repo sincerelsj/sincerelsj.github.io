@@ -95,6 +95,7 @@ window.PROJECTS = [
     thumbnailAlt: "PressPatrol — A digital inspector for online news",
     href: "https://github.com/sincerelsj/presspatrol",
     linkLabel: "PressPatrol GitHub 보기",
+    videoEmbed: "https://www.youtube-nocookie.com/embed/pJi9BvZZ1Xk",
     placeholder: false,
     tone: "rose"
   }
