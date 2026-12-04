@@ -24,30 +24,6 @@ window.CONFERENCE_EXPERIMENT = {
 
 window.PROJECTS = [
   {
-    id: "project-03",
-    date: "2026-03",
-    dateEnd: "2029-02",
-    dateLabel: "과제",
-    title: "AI 에이전트 기반 사용성 평가",
-    subtitle: "AI Agents & Usability Evaluation",
-    description: "시각-운동 행동 기반 페르소나와 AI 에이전트를 활용해 사용성을 평가합니다. 에이전트와 인간의 정합성을 검증하는 실험 설계·수행에 참여합니다.",
-    activities: [
-      { publicationId: "hai-2026-task-complexity", summary: "과제 복잡도에 따른 AI 에이전트의 정보 탐색 패턴 분석" },
-      { type: "EXPERIMENT", title: "Task Complexity 실험", summary: "아파트 선택 과제의 조건을 선택하고 정보 탐색 과정을 직접 체험할 수 있습니다.", href: window.CONFERENCE_EXPERIMENT.href, linkLabel: "실험 화면 열기" }
-    ],
-    sponsors: [{ name: "한국연구재단", logo: "assets/images/organizations/nrf.svg" }],
-    organization: "한국외국어대학교 연구산학협력단",
-    category: "RESEARCH",
-    thumbnail: "assets/images/task-complexity-overview.png",
-    thumbnailFit: "contain",
-    thumbnailAlt: "Task-Complexity의 에이전트 정보 탐색 실험 개요",
-    href: "https://github.com/sincerelsj/Task-Complexity",
-    linkLabel: "GitHub에서 보기",
-    placeholder: false,
-    status: "연구 참여",
-    tone: "blue"
-  },
-  {
     id: "project-02",
     date: "2024-04",
     dateEnd: "2026-12",
@@ -75,6 +51,7 @@ window.PROJECTS = [
     status: "연구 참여",
     tone: "sand"
   },
+
   {
     id: "press-industry-surveys",
     date: "2025-07",
@@ -98,5 +75,30 @@ window.PROJECTS = [
     videoEmbed: "https://www.youtube-nocookie.com/embed/pJi9BvZZ1Xk",
     placeholder: false,
     tone: "rose"
+  },
+
+  {
+    id: "project-03",
+    date: "2026-03",
+    dateEnd: "2029-02",
+    dateLabel: "과제",
+    title: "AI 에이전트 기반 사용성 평가",
+    subtitle: "AI Agents & Usability Evaluation",
+    description: "시각-운동 행동 기반 페르소나와 AI 에이전트를 활용해 사용성을 평가합니다. 에이전트와 인간의 정합성을 검증하는 실험 설계·수행에 참여합니다.",
+    activities: [
+      { publicationId: "hai-2026-task-complexity", summary: "과제 복잡도에 따른 AI 에이전트의 정보 탐색 패턴 분석" },
+      { type: "EXPERIMENT", title: "Task Complexity 실험", summary: "아파트 선택 과제의 조건을 선택하고 정보 탐색 과정을 직접 체험할 수 있습니다.", href: window.CONFERENCE_EXPERIMENT.href, linkLabel: "실험 화면 열기" }
+    ],
+    sponsors: [{ name: "한국연구재단", logo: "assets/images/organizations/nrf.svg" }],
+    organization: "한국외국어대학교 연구산학협력단",
+    category: "RESEARCH",
+    thumbnail: "assets/images/task-complexity-overview.png",
+    thumbnailFit: "contain",
+    thumbnailAlt: "Task-Complexity의 에이전트 정보 탐색 실험 개요",
+    href: "https://github.com/sincerelsj/Task-Complexity",
+    linkLabel: "GitHub에서 보기",
+    placeholder: false,
+    status: "연구 참여",
+    tone: "blue"
   }
 ];
