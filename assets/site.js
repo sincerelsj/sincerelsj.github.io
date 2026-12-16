@@ -496,6 +496,41 @@
   document.getElementById("publication-count").textContent = String(publications.filter(paper => !paper.placeholder).length).padStart(2, "0");
   document.getElementById("publication-count").setAttribute("aria-label", "논문·발표 항목 수");
 
+  const activities = (window.ACTIVITIES || []).filter(item => item.published && item.ko?.title);
+  if (activities.length) {
+    const en = window.LOCALE.language === "en";
+    const list = document.getElementById("activities-list");
+    const categories = {hackathon: en ? "Hackathon" : "해커톤", club: en ? "Club" : "동아리", other: en ? "Other" : "기타 활동"};
+    for (const item of activities) {
+      const field = key => (en && item.en?.[key]) || item.ko[key];
+      const row = node("article", "publication-row");
+      const period = node("div", "publication-date");
+      period.append(node("span", "publication-year", item.start?.slice(0, 4) || ""));
+      const body = node("div", "publication-content");
+      const meta = node("div", "publication-meta");
+      meta.append(node("span", "publication-type", categories[item.category] || categories.other));
+      const dates = [item.start, item.end === "present" ? (en ? "Present" : "현재") : item.end].filter(Boolean);
+      meta.append(node("span", "publication-status", dates.join(" – ")));
+      body.append(meta, node("h3", "publication-title", field("title")));
+      const affiliation = ["organization", "team", "role"].map(field).filter(Boolean).join(" · ");
+      if (affiliation) body.append(node("p", "publication-authors", affiliation));
+      if (field("summary")) body.append(node("p", "publication-venue", field("summary")));
+      if (field("result")) body.append(node("p", "publication-note", field("result")));
+      const links = node("div", "publication-links");
+      for (const [key, label] of [["href", field("linkLabel") || (en ? "Details" : "자세히 보기")], ["code", "GitHub"], ["video", en ? "Video" : "영상"], ["pdf", "PDF"]]) {
+        const url = destination(item[key]);
+        if (!url) continue;
+        const link = node("a", "publication-link", label + " ↗");
+        Object.assign(link, {href: url, target: "_blank", rel: "noopener noreferrer"});
+        links.append(link);
+      }
+      row.append(period, body, links);
+      list.append(row);
+    }
+    document.getElementById("activities-count").textContent = String(activities.length).padStart(2, "0");
+    document.getElementById("activities").hidden = false;
+  }
+
   const background = window.BACKGROUND || {};
   for (const [field, target] of [["education", "education-list"], ["experience", "experience-list"], ["awards", "awards-list"]]) {
     for (const entry of background[field] || []) {

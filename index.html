@@ -17,7 +17,8 @@
     <script src="./background.js" defer></script>
     <script src="./assets/translations.js?v=20261110-activity-toggle" defer></script>
     <script src="./assets/locale.js?v=20261111-remove-news" defer></script>
-    <script src="./assets/site.js?v=20261111-depth" defer></script>
+    <script src="./activities.js?v=20261216" defer></script>
+    <script src="./assets/site.js?v=20261216-activities" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#projects">프로젝트 목록으로 이동</a>
@@ -95,6 +96,13 @@
           <p class="section-description">게재 논문과 학회 발표.</p>
           <div class="publication-list" id="publication-list" aria-label="논문 목록"></div>
           <noscript><p>논문 목록을 보려면 JavaScript를 켜주세요.</p></noscript>
+        </section>
+
+        <section class="publications-section" id="activities" aria-labelledby="activities-heading" hidden>
+          <div class="section-heading">
+            <div class="section-title"><h2 id="activities-heading">Activities</h2><span class="count" id="activities-count"></span></div>
+          </div>
+          <div id="activities-list"></div>
         </section>
 
         <section class="background-section" id="about" aria-labelledby="background-heading">
