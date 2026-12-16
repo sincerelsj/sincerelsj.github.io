@@ -500,17 +500,28 @@
   if (activities.length) {
     const en = window.LOCALE.language === "en";
     const list = document.getElementById("activities-list");
-    const categories = {hackathon: en ? "Hackathon" : "해커톤", club: en ? "Club" : "동아리", other: en ? "Other" : "기타 활동"};
+    const categories = {
+      patent: en ? "Korean patent application" : "국내 특허 출원",
+      hackathon: en ? "Hackathon" : "해커톤",
+      club: en ? "Club" : "동아리",
+      other: en ? "Other" : "기타 활동"
+    };
     for (const item of activities) {
       const field = key => (en && item.en?.[key]) || item.ko[key];
       const row = node("article", "publication-row");
       const period = node("div", "publication-date");
-      period.append(node("span", "publication-year", item.start?.slice(0, 4) || ""));
+      const date = calendarDate(item.start);
+      if (date) {
+        period.append(node("span", "publication-year", date.year));
+        if (date.raw.length > 4 && !item.end) period.append(node("span", "", date.text.slice(5)));
+      }
       const body = node("div", "publication-content");
       const meta = node("div", "publication-meta");
       meta.append(node("span", "publication-type", categories[item.category] || categories.other));
-      const dates = [item.start, item.end === "present" ? (en ? "Present" : "현재") : item.end].filter(Boolean);
-      meta.append(node("span", "publication-status", dates.join(" – ")));
+      if (item.end) {
+        const end = item.end === "present" ? (en ? "Present" : "현재") : item.end;
+        meta.append(node("span", "publication-status", [item.start, end].filter(Boolean).join(" – ")));
+      }
       body.append(meta, node("h3", "publication-title", field("title")));
       const affiliation = ["organization", "team", "role"].map(field).filter(Boolean).join(" · ");
       if (affiliation) body.append(node("p", "publication-authors", affiliation));

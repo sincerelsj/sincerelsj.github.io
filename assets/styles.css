@@ -365,3 +365,7 @@ html[lang="en"] .project-organization{font-size:12px}
   .carousel-side:focus-visible{outline:3px solid #466a8b;outline-offset:-5px}
 }
 @media(prefers-reduced-motion:reduce){#project-grid.project-carousel>.project-card{transition:none}}
+#activities .publication-type{font-size:11px;letter-spacing:.4px;color:#35566c}
+#activities .publication-meta{flex-wrap:wrap}
+#activities .publication-title{overflow-wrap:anywhere}
+@media(max-width:899px){.header-bar .nav-about{display:none}}
