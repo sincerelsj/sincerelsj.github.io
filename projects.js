@@ -113,5 +113,24 @@ window.PROJECTS = [
     placeholder: false,
     status: "연구 참여",
     tone: "blue"
+  },
+
+  {
+    id: "joseonbae",
+    date: "2026-12",
+    dateLabel: "출품",
+    title: "전설의 조선배",
+    subtitle: "2026 비 마이 에이전트(Be My Agent) 공모전",
+    description: "대학생의 팀 과제를 돕는 AI 에이전트입니다. Slack에서 과제 안내문을 공유하면 조선배가 팀원에게 필요한 정보를 묻고 역할과 일정을 제안합니다. 회의에서 정한 내용과 각자의 담당 업무는 MCP 서버에 기록합니다.",
+    organizationLabel: "주관",
+    organization: "카카오",
+    category: "HACKATHON",
+    videoEmbed: "https://www.youtube-nocookie.com/embed/m7sV_bvQ1VM",
+    videoHref: "https://youtu.be/m7sV_bvQ1VM",
+    href: "https://github.com/sincerelsj/joseonbae-mcp",
+    linkLabel: "GitHub에서 보기",
+    eventUrl: "https://arena.aifactory.space/bemyagent",
+    placeholder: false,
+    tone: "sage"
   }
 ];
