@@ -30,7 +30,7 @@ window.PROJECTS = [
     dateLabel: "과제",
     title: "멀티모달 XR 사용자 경험 평가",
     subtitle: "Multimodal XR UX Evaluation",
-    description: "XR 콘텐츠를 경험한 사용자의 리뷰, 인터뷰, 심전도 데이터를 분석하고, 논문과 실제 리뷰를 근거로 UX 평가 점수를 해설하는 API 개발에 참여했습니다.",
+    description: "XR 콘텐츠 사용자의 리뷰와 인터뷰, 심전도 데이터를 분석하고, 논문과 사용자 리뷰를 근거로 UX 평가 점수를 해설하는 API 개발에 참여했습니다. 나인파이브는 이 해설 기능을 XR LUMINA의 UX 리포트에서 제공합니다.",
     activities: [
       { publicationId: "vr-ux-transformers", summary: "온라인 리뷰와 트랜스포머 모델을 활용해 VR 게임의 사용자 경험 차원과 경험 수준을 분석한 연구입니다." },
       {
@@ -58,6 +58,11 @@ window.PROJECTS = [
     thumbnailAlt: "",
     href: "http://203.253.84.41:38002/demo",
     linkLabel: "XR 데모 체험하기",
+    service: {
+      href: "https://www.ninefive.com/project/xr-lumina-new/",
+      label: "XR LUMINA 서비스 보기",
+      badge: "사업화"
+    },
     openInSameTab: true,
     videoEmbed: "https://www.youtube-nocookie.com/embed/PPGVysGNckg",
     placeholder: false,

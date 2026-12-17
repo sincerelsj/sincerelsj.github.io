@@ -193,13 +193,27 @@
       article.classList.add("has-video");
       article.append(thumbnail);
       const watchUrl = destination(project.videoHref);
+      const serviceUrl = destination(project.service?.href);
+      const actions = serviceUrl ? node("div", "video-actions") : article;
       if (watchUrl || clickable) {
         const label = watchUrl ? `${t("YouTube에서 보기")} ↗` : `${t(project.linkLabel || "프로젝트 보기")} →`;
         const demoLink = node("a", "video-demo-link", label);
         demoLink.href = watchUrl || url;
         demoLink.target = watchUrl ? "_blank" : surface.target;
         demoLink.rel = "noopener noreferrer";
-        article.append(demoLink);
+        actions.append(demoLink);
+      }
+      if (serviceUrl) {
+        const service = node("a", "video-demo-link service-link");
+        service.href = serviceUrl;
+        service.target = "_blank";
+        service.rel = "noopener noreferrer";
+        service.setAttribute("aria-label", `${project.service.badge} · ${project.service.label} ${t("(새 탭)")}`);
+        const arrow = node("span", "", "↗");
+        arrow.setAttribute("aria-hidden", "true");
+        service.append(node("span", "service-badge", project.service.badge), project.service.label, arrow);
+        actions.append(service);
+        article.append(actions);
       }
     } else {
       const fallback = node("div", "thumbnail-placeholder");

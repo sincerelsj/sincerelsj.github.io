@@ -518,6 +518,12 @@ html[lang="en"] .project-organization{font-size:12px}
 .video-demo-link{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;background:var(--ink);color:var(--card);font-size:14px;font-weight:650;transition:background .2s ease}
 .video-demo-link:hover{background:var(--blue)}
 .video-demo-link:focus-visible{outline:3px solid var(--paper);outline-offset:-6px}
+.video-actions{display:flex;flex-wrap:wrap}
+.video-actions .video-demo-link{flex:1 1 190px;padding:12px 14px}
+.video-actions .service-link{flex:1.25 1 260px;gap:8px;background:var(--green)}
+.service-link:hover{background:#075f47}
+.service-badge{padding:3px 7px;border-radius:5px;background:var(--green-wash);color:#07543e;font-size:11px;line-height:1.4;white-space:nowrap}
+@media(max-width:600px){.video-actions .video-demo-link{padding-inline:8px;font-size:13px;gap:6px}}
 
 /* One research project per slide, with native touch scrolling. */
 #project-grid.project-carousel{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:flex-start;padding:2px 0 12px;position:relative}
