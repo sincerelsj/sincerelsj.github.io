@@ -146,7 +146,6 @@ h2{font-size:20px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
 /* Personal profile */
-@media(min-width:1900px){.personal-hero .profile-photo{object-position:44% 16%}}
 .personal-hero{display:grid;align-items:center;min-height:clamp(510px,38vw,610px)}
 .personal-hero .site-shell{margin-block:0}
 .personal-hero.has-photo .site-shell{display:grid;grid-template-columns:51.5% minmax(0,1fr)}
@@ -170,6 +169,18 @@ h2{font-size:20px}
   height:100%;
   object-fit:cover;
   object-position:40% 22%;
+}
+/* Size the portrait from the hero height once the text column stops growing. */
+@media(min-width:1200px){
+  .profile-backdrop{
+    inset:0 max(46%, 50% - 56px) 0 auto;
+    height:100%;
+    aspect-ratio:1.24;
+    max-width:54%;
+    --edge:clamp(0px, 50vw - 620px, 22%);
+    --fade:linear-gradient(90deg,transparent 0,#000 var(--edge),#000 47%,rgb(0 0 0 / 94%) 57%,rgb(0 0 0 / 56%) 73%,transparent 98%);
+  }
+  .profile-photo{object-position:40% 31%}
 }
 .personal-hero .hero-bottom{margin-top:36px;align-items:center;justify-content:flex-start;gap:clamp(24px,4vw,64px)}
 .personal-hero .explore-link{padding:8px 13px;gap:13px;font-size:12px;border:1px solid var(--control-line);background:var(--card);border-radius:var(--control-radius);transition:background .2s,border-color .2s}
