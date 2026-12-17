@@ -63,15 +63,19 @@
     time.textContent = updated.text;
   }
   if (profile.photo) {
+    const frame = document.getElementById("portrait-frame");
+    const hero = frame.closest(".personal-hero");
     const photo = node("img", "profile-photo");
-    photo.alt = profile.photoAlt || `${fullName}의 프로필 사진`;
-    photo.width = 400;
-    photo.height = 500;
+    photo.alt = profile.photoAlt || fullName;
+    photo.fetchPriority = "high";
     photo.decoding = "async";
-    photo.addEventListener("load", () => document.getElementById("portrait-placeholder").hidden = true);
-    photo.addEventListener("error", () => photo.remove(), { once: true });
+    hero.classList.add("has-photo");
+    photo.addEventListener("error", () => {
+      hero.classList.remove("has-photo");
+      photo.remove();
+    }, { once: true });
     photo.src = profile.photo;
-    document.getElementById("portrait-frame").append(photo);
+    frame.append(photo);
   }
 
   function renderActivity(activity) {
@@ -356,7 +360,7 @@
       next.disabled = !desktop.matches && current === cards.length - 1;
       cards.forEach((card, index) => {
         const relative = (index - current + cards.length) % cards.length;
-        card.dataset.position = relative === 0 ? "center" : relative === 1 ? "right" : "left";
+        card.dataset.position = relative === 0 ? "center" : relative === 1 ? "right" : relative === cards.length - 1 ? "left" : "back";
         card.inert = desktop.matches && index !== current;
       });
       buttons.forEach((button, index) => button.setAttribute("aria-pressed", String(index === current)));
@@ -426,19 +430,21 @@
 
   const publications = window.PUBLICATIONS || [];
   const publicationList = document.getElementById("publication-list");
+  const yearGroups = new Map();
+  const dateLocale = window.LOCALE.language === "en" ? "en-US" : "ko-KR";
   for (const paper of publications) {
     const available = !paper.placeholder;
     const row = node("article", `publication-row${available ? "" : " is-placeholder"}`);
     const date = calendarDate(paper.date);
-    const dateBlock = node("div", "publication-date");
-    if (date) {
-      const time = node("time", "", date.year);
-      time.dateTime = date.raw;
-      dateBlock.append(time);
-      if (date.raw.length > 4) dateBlock.append(node("span", "", date.text.slice(5)));
-    } else {
-      dateBlock.append(node("span", "publication-year", "—"));
-      if (!available) dateBlock.append(node("span", "", "날짜 미정"));
+    const year = date?.year || "";
+    if (!yearGroups.has(year)) {
+      const group = node("section", "publication-group");
+      const heading = node("h3", "publication-year", year || "날짜 미정");
+      heading.id = "publication-year-" + (year || "pending");
+      group.setAttribute("aria-labelledby", heading.id);
+      const entries = node("div", "publication-entries");
+      group.append(heading, entries);
+      yearGroups.set(year, { group, entries });
     }
 
     const content = node("div", "publication-content");
@@ -446,10 +452,18 @@
     meta.append(node("span", "publication-type", paper.type || "PUBLICATION"));
     if (!available) meta.append(node("span", "publication-status", "준비 중"));
     else if (paper.status) {
-      const tone = ["published", "accepted", "submitted"].includes(paper.statusTone) ? paper.statusTone : "published";
+      const tone = ["published", "accepted", "submitted", "presented"].includes(paper.statusTone) ? paper.statusTone : "published";
       meta.append(node("span", `publication-status status-${tone}`, paper.status));
     }
-    const title = node("h3", "publication-title");
+    if (date && date.raw.length > 4) {
+      const options = { month: "long", timeZone: "UTC" };
+      if (date.raw.length === 10) options.day = "numeric";
+      const label = new Date(date.raw).toLocaleDateString(dateLocale, options);
+      const time = node("time", "publication-month", label);
+      time.dateTime = date.raw;
+      meta.append(time);
+    }
+    const title = node("h4", "publication-title");
     const mainUrl = available ? destination(paper.href) : null;
     if (mainUrl) {
       const link = node("a", "", paper.title);
@@ -469,8 +483,28 @@
       }
       content.append(authors);
     }
-    content.append(node("p", "publication-venue", paper.venue));
-    if (paper.note) content.append(node("p", "publication-note", paper.note));
+    // The group heading already identifies the conference year.
+    const venue = node("p", "publication-venue", paper.venue);
+    if (year && paper.venue && paper.type?.startsWith("CONFERENCE")) {
+      const brief = paper.venue.replace(new RegExp(`^${year}\\s+|\\s+${year}(?=\\s+·)`), "");
+      if (brief !== paper.venue) {
+        venue.title = paper.venue;
+        venue.textContent = brief;
+      }
+    }
+    content.append(venue);
+    if (paper.note) {
+      const [role, online, issue, ...extra] = paper.note.split(" · ");
+      if (year && /^(온라인 게재|Published online) /.test(online) &&
+          (issue === `정식 권호 ${year}` || issue === `Issue publication ${year}`)) {
+        const dates = node("details", "publication-note publication-dates");
+        const label = dateLocale === "ko-KR" ? "게재일 보기" : "Publication dates";
+        dates.append(node("summary", "", `${role} · ${label}`), node("span", "", [online, issue, ...extra].join(" · ")));
+        content.append(dates);
+      } else {
+        content.append(node("p", "publication-note", paper.note));
+      }
+    }
 
     const links = node("div", "publication-links");
     if (available) {
@@ -485,13 +519,17 @@
         links.append(link);
       }
     }
-    if (available && !destination(paper.pdf)) {
+    if (available && paper.type === "JOURNAL" && !destination(paper.pdf)) {
       const pending = node("span", "publication-pdf-pending", "PDF 미등록");
       pending.title = "논문 PDF가 등록되면 이 자리에 링크가 표시됩니다.";
       links.append(pending);
     }
-    row.append(dateBlock, content, links);
-    publicationList.append(row);
+    row.append(content, links);
+    yearGroups.get(year).entries.append(row);
+  }
+  // Keep the configured paper order within each year, with undated entries last.
+  for (const year of [...yearGroups.keys()].sort().reverse()) {
+    publicationList.append(yearGroups.get(year).group);
   }
   document.getElementById("publication-count").textContent = String(publications.filter(paper => !paper.placeholder).length).padStart(2, "0");
   document.getElementById("publication-count").setAttribute("aria-label", "논문·발표 항목 수");
@@ -502,8 +540,9 @@
     const list = document.getElementById("activities-list");
     const categories = {
       patent: en ? "Korean patent application" : "국내 특허 출원",
+      competition: en ? "Competition" : "대회",
       hackathon: en ? "Hackathon" : "해커톤",
-      club: en ? "Club" : "동아리",
+      club: en ? "Community" : "동아리",
       other: en ? "Other" : "기타 활동"
     };
     for (const item of activities) {
@@ -546,7 +585,7 @@
   for (const [field, target] of [["education", "education-list"], ["experience", "experience-list"], ["awards", "awards-list"]]) {
     for (const entry of background[field] || []) {
       const item = node("article", "background-item");
-      item.append(node("p", "background-period", entry.period), node("h4", "background-title", entry.title), node("p", "background-detail", entry.detail));
+      item.append(node("p", "background-period", entry.period), node(field === "awards" ? "h3" : "h4", "background-title", entry.title), node("p", "background-detail", entry.detail));
       if (entry.note) item.append(node("p", "background-note", entry.note));
       document.getElementById(target).append(item);
     }

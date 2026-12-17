@@ -1,5 +1,4 @@
-// 2026-10-26 이력서를 바탕으로 정리했습니다.
-// status는 게재와 채택·발표 예정 상태를 구분합니다.
+// 논문, 포스터와 구두발표 기록입니다.
 window.PUBLICATIONS = [
   {
     id: "vr-ux-transformers",
@@ -39,9 +38,9 @@ window.PUBLICATIONS = [
     authors: "Seungju Lee, Minchul Cha",
     venue: "HAI 2026 · 14th International Conference on Human-Agent Interaction · Osaka, Japan",
     type: "CONFERENCE POSTER",
-    status: "포스터 채택 · 발표 예정",
+    status: "포스터 채택",
     statusTone: "accepted",
-    note: "제1저자 · 2026.11.17 발표 예정",
+    note: "제1저자 · 공식 프로그램 Poster Track A (1087)",
     date: "2026-11-17",
     href: "https://doi.org/10.1145/3841580.3845692",
     linkLabel: "DOI",
@@ -49,6 +48,32 @@ window.PUBLICATIONS = [
     poster: "assets/papers/agent-usability-poster.pdf",
     code: "https://github.com/sincerelsj/Task-Complexity",
     slides: "",
+    placeholder: false
+  },
+  {
+    id: "esk-2025-persona",
+    title: "LLM 페르소나의 인구통계학적 특성 재현에 대한 대화 맥락의 영향",
+    authors: "이승주, 김민균, 차민철",
+    venue: "2025 대한인간공학회 추계학술대회 · 제주국제컨벤션센터",
+    type: "CONFERENCE",
+    status: "구두발표",
+    statusTone: "presented",
+    note: "제1저자 · 학생논문경진대회 세션 1B.3",
+    date: "2025-11-06",
+    placeholder: false
+  },
+  {
+    id: "esk-2024-bertopic",
+    title: "BERTopic 프레임워크를 활용한 비평가와 일반 유저의 사용자 리뷰 유형화",
+    authors: "이승주, 차민철",
+    venue: "2024 대한인간공학회 추계학술대회 · 곤지암리조트",
+    type: "CONFERENCE",
+    status: "구두발표",
+    statusTone: "presented",
+    note: "제1저자 · Metacritic 게임 202개의 영문 리뷰 10,180건 분석",
+    date: "2024-11",
+    href: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12054218",
+    linkLabel: "DBpia",
     placeholder: false
   }
 ];

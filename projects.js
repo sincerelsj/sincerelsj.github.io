@@ -30,9 +30,22 @@ window.PROJECTS = [
     dateLabel: "과제",
     title: "멀티모달 XR 사용자 경험 평가",
     subtitle: "Multimodal XR UX Evaluation",
-    description: "XR 공간 반응형 콘텐츠 최적화를 위한 멀티모달 UX 평가 플랫폼 기술 개발. 멀티모달 데이터 처리 파이프라인 구축 및 UX 평가 예측 시스템 개발에 참여합니다.",
+    description: "XR 콘텐츠를 경험한 사용자의 리뷰, 인터뷰, 심전도 데이터를 분석하고, 논문과 실제 리뷰를 근거로 UX 평가 점수를 해설하는 API 개발에 참여했습니다.",
     activities: [
-      { publicationId: "vr-ux-transformers", summary: "온라인 리뷰와 트랜스포머 모델을 활용해 VR 게임의 사용자 경험 차원과 경험 수준을 분석한 연구입니다." }
+      { publicationId: "vr-ux-transformers", summary: "온라인 리뷰와 트랜스포머 모델을 활용해 VR 게임의 사용자 경험 차원과 경험 수준을 분석한 연구입니다." },
+      {
+        type: "2026 / API", date: "2026", title: "논문과 사용자 리뷰를 활용한 XR UX 평가 API",
+        summary: "검색증강생성(RAG)으로 논문 84편에서 평가 지표별 근거를 찾아 점수를 해석하고 개선 방안을 제안합니다. Steam 리뷰 360,539건에서 관련 사용자 경험도 찾아볼 수 있습니다.",
+        href: "http://203.253.84.41:38002/demo", linkLabel: "XR 데모 체험하기"
+      },
+      {
+        type: "2025 / ECG", date: "2025", title: "XR 명상 실험의 심전도와 심박변이도 분석",
+        summary: "XR 명상 중 기록한 심전도(ECG)에서 심박변이도(HRV) 지표를 추출하고, 합성곱 신경망(CNN)이 학습한 특징과 비교해 사용자 경험 예측에 어떤 정보가 유용한지 분석했습니다."
+      },
+      {
+        type: "2024 / NLP", date: "2024", title: "Steam 리뷰로 살펴본 VR 게임의 유형",
+        summary: "BERTopic으로 Steam VR 게임 리뷰에서 주제 1,282개를 추출했습니다. 게임별 주제 비율을 기준으로 8개 군집을 만들고 대표 태그를 선정해 XR 콘텐츠 프로필 설계에 활용했습니다."
+      }
     ],
     sponsors: [
       { name: "문화체육관광부", logo: "assets/images/organizations/mcst.svg" },
