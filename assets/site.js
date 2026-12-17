@@ -254,7 +254,7 @@
     body.append(meta, node("h3", "card-title", project.title), node("p", "card-subtitle", project.subtitle), node("p", "card-description", project.description));
     if (project.sponsors?.length) {
       const sponsors = node("div", "project-sponsors");
-      sponsors.append(node("p", "sponsor-label", "연구 지원 기관"));
+      sponsors.append(node("p", "sponsor-label", project.sponsorLabel || "연구 지원 기관"));
       for (const sponsor of project.sponsors) {
         const sponsorRow = node("div", "sponsor-row");
         const logo = node("img", "sponsor-logo");
@@ -267,10 +267,7 @@
       }
       body.append(sponsors);
     }
-    if (project.organization) {
-      const label = project.organizationLabel || "과제 기관";
-      body.append(node("p", "project-organization", `${label} · ${project.organization}`));
-    }
+    if (project.organization) body.append(node("p", "project-organization", `과제 기관 · ${project.organization}`));
 
     const footer = node("div", "card-footer");
     footer.append(node("span", "card-action", clickable ? (project.linkLabel || "프로젝트 보기") : available ? (project.status || "연구 참여") : "준비 중"));
@@ -336,8 +333,7 @@
     status.setAttribute("aria-live", "polite");
     status.setAttribute("aria-atomic", "true");
     const cards = Array.from(grid.children);
-    const requestedProject = new URLSearchParams(location.search).get("project");
-    let current = Math.max(0, projects.findIndex(project => project.id === requestedProject));
+    let current = 0;
     const desktop = matchMedia("(min-width: 900px)");
     function go(index) {
       if (desktop.matches) {
@@ -402,9 +398,7 @@
     grid.append(sidePrevious, sideNext);
     controls.append(previous, choices, status, next);
     grid.before(controls);
-    if (!desktop.matches && current) {
-      grid.scrollTo({left: cards[current].offsetLeft - cards[0].offsetLeft, behavior: "instant"});
-    }
+    if (!desktop.matches) grid.scrollTo({left: 0, behavior: "instant"});
     update();
   }
 
