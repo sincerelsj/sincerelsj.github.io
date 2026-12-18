@@ -11,5 +11,5 @@ window.PROFILE = {
   interests: ["Human–Agent Interaction", "XR & UX", "Multimodal Analysis"],
   photo: "assets/images/profile-hai-2026.webp",
   photoAlt: "HAI 2026에서 에이전트의 정보 탐색 연구 포스터 옆에 선 이승주",
-  updated: "2026-12-17"
+  updated: "2026-12-18"
 };

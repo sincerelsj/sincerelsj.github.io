@@ -557,6 +557,7 @@
     const en = window.LOCALE.language === "en";
     const list = document.getElementById("activities-list");
     const categories = {
+      reimplementation: en ? "Paper reimplementation" : "논문 재구현",
       patent: en ? "Korean patent application" : "국내 특허 출원",
       competition: en ? "Competition" : "대회",
       hackathon: en ? "Hackathon" : "해커톤",

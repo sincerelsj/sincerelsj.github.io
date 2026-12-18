@@ -1,6 +1,21 @@
 // Each entry has a category, start, end, ko/en text, links and a published flag.
 window.ACTIVITIES = [
   {
+    id: "midi-korea", category: "reimplementation", start: "2026-12", published: true,
+    ko: {
+      title: "MIDI-Korea · 한국어 관용어 이해 평가",
+      summary: "MIDI(ACL 2026)를 한국어로 재구현했습니다. ‘발이 넓다’ 등 관용어 300개가 쓰인 문장과 대화 1,200건에서 세 언어 모델이 문자적 의미와 관용적 의미를 구별하는지 평가했습니다.",
+      linkLabel: "원 논문"
+    },
+    en: {
+      title: "MIDI-Korea · Evaluating Korean Idiom Comprehension",
+      summary: "I reimplemented the MIDI evaluation protocol (ACL 2026) for Korean. Using 1,200 sentence and dialogue contexts covering 300 idioms, I tested whether three language models could distinguish literal from figurative meanings.",
+      linkLabel: "Original paper"
+    },
+    href: "https://aclanthology.org/2026.acl-long.564/",
+    code: "https://github.com/sincerelsj/midi-korea"
+  },
+  {
     id: "xr-patent-2026", category: "patent", start: "2026-10-29", published: true,
     ko: {
       title: "검색증강생성 기반의 확장현실 콘텐츠 사용자경험 해설 및 사용자 반응 예측 시스템 및 그 방법",
